@@ -957,7 +957,7 @@ slug = "infineon.eightfold.ai/infineon.com"
 [[company]]
 name = "NXP"
 ats = "workday"
-slug = "nxp.wd3.myworkdayjobs.com/careers"
+slug = "nxp.myworkdayjobs.com/careers"  # moved off wd3, which answers 422
 
 [[company]]
 name = "Polar Semiconductor"

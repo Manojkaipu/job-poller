@@ -119,7 +119,7 @@ def test_same_failure_on_many_boards_of_one_ats_is_one_line(setup):
     boards.jobs["d"] = FetchError("HTTP 404 from https://d.example/jobs", 404)
     r = cycle(cfg)
     assert len(r.problems) == 2 and r.alert_problems
-    assert r.problems[0].startswith("fake: 3 boards failing for 1+ runs") and "(A, B, C)" in r.problems[0]
+    assert r.problems[0].startswith("fake: 3 boards failing for 1+ runs, and no board on fake worked") and "(A, B, C)" in r.problems[0]
     assert r.problems[1] == "D (fake:d): failing for 1 runs: HTTP 404 from https://d.example/jobs"
 
 
@@ -268,3 +268,15 @@ def test_profiles_load_from_config(tmp_path):
     [p] = load_config(str(tmp_path / "config.toml")).profiles
     assert (p.name, p.to_env, p.extra.include, p.extra.exclude) == ("robotics", "MAIL_TO_ROBOTICS", ["robotics"], ["senior", "operator"])
     assert p.match(j(1, "Robotics Engineer")) and p.match(j(2)) and not p.match(j(3, "Robotics Operator"))
+
+
+def test_many_failing_boards_on_an_ats_that_still_works_are_not_called_an_outage(setup):
+    boards, cfg = setup
+    cfg.alert_after_failures = 1
+    cfg.companies = [Company(n, "fake", n.lower()) for n in ("A", "B", "C", "D")]
+    boards.jobs["d"] = [j(1)]
+    for s in ("a", "b", "c"):
+        boards.jobs[s] = FetchError(f"HTTP 404 from https://{s}.example/jobs", 404)
+    r = cycle(cfg)
+    assert r.problems == ["fake: 3 boards failing for 1+ runs, other boards on it still work, so check each one: "
+                          "HTTP 404 (A, B, C)"]

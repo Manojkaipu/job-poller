@@ -31,6 +31,10 @@ def _request(url: str, *, body: dict | None = None, accept: str = "application/j
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            if e.headers.get("Cf-Mitigated") == "challenge":
+                # Cloudflare's bot check in front of some Workday tenants (Capital One, Salesforce, NXP
+                # in Nov 2026) answers 429 with a JavaScript page. It's not a quota, so waiting won't help.
+                raise FetchError(f"HTTP {e.code} from {url}: Cloudflare bot check, not a rate limit", e.code) from None
             if e.code not in RETRY_STATUS or attempt == RETRIES - 1:
                 raise FetchError(f"HTTP {e.code} from {url}", e.code) from None
             # A 429 without Retry-After usually means a per-minute quota: back off for real.

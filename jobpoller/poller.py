@@ -188,7 +188,8 @@ def run(cfg: Config, state: State, log=print) -> RunReport:
                 problems.append(f"{f.company.name} ({key}): 0 postings, had {prev}. Did the board move?")
         state.record(BoardResult(key, ok=True, job_ids=ids), when)
 
-    problems = _failure_lines(failing) + problems
+    working = {f.company.ats for f in fetched if not f.error}  # ATSes that served at least one board this run
+    problems = _failure_lines(failing, working) + problems
     state.prune(when, keep_boards={c.key for c in cfg.companies})
     profile_new = {p.name: [j for j in unseen_jobs if p.match(j) and p.fresh(j, run_started)]
                    for p in cfg.profiles}
@@ -203,14 +204,18 @@ def _error_kind(error: str) -> str:
     return re.sub(r"\s*(from )?https?://\S+", "", error).strip()
 
 
-def _failure_lines(failing: dict[tuple[str, str], list[tuple[Fetched, int]]]) -> list[str]:
+def _failure_lines(failing: dict[tuple[str, str], list[tuple[Fetched, int]]], working: set[str]) -> list[str]:
     lines = []
     for (ats, kind), items in failing.items():
         if len(items) >= GROUP_AT:
             names = ", ".join(f.company.name for f, _ in items)
             runs = min(n for _, n in items)
-            lines.append(f"{ats}: {len(items)} boards failing for {runs}+ runs, probably an outage on {ats}'s side "
-                         f"rather than the boards: {kind} ({names})")
+            # The status code can't tell removals from an outage: 7 Ashby boards 404'd within a week
+            # in Oct 2026 while Ashby served hundreds of others, and in Nov all 5 SuccessFactors sites
+            # 404'd behind a maintenance page. Whether the ATS served any other board this run can.
+            why = ("other boards on it still work, so check each one" if ats in working
+                   else f"and no board on {ats} worked this run, probably an outage on its side")
+            lines.append(f"{ats}: {len(items)} boards failing for {runs}+ runs, {why}: {kind} ({names})")
         else:
             lines += [f"{f.company.name} ({f.company.key}): failing for {n} runs: {f.error}" for f, n in items]
     return lines

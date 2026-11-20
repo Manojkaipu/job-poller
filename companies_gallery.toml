@@ -153,11 +153,6 @@ ats = "ashby"
 slug = "Applied Compute"
 
 [[company]]
-name = "Applied Labs"
-ats = "ashby"
-slug = "appliedlabs"
-
-[[company]]
 name = "april"
 ats = "ashby"
 slug = "april"
@@ -313,11 +308,6 @@ ats = "ashby"
 slug = "bem"
 
 [[company]]
-name = "Beside"
-ats = "ashby"
-slug = "beside"
-
-[[company]]
 name = "Bespoke Labs"
 ats = "ashby"
 slug = "bespokelabs"
@@ -374,8 +364,8 @@ slug = "brm.ai"
 
 [[company]]
 name = "Browserbase"
-ats = "ashby"
-slug = "browserbase"
+ats = "greenhouse"
+slug = "browserbaseinc"  # moved from Ashby
 
 [[company]]
 name = "Cake AI"
@@ -1298,11 +1288,6 @@ ats = "greenhouse"
 slug = "layerzerolabs"
 
 [[company]]
-name = "Legend"
-ats = "ashby"
-slug = "legend-xyz"
-
-[[company]]
 name = "Leland"
 ats = "ashby"
 slug = "leland"
@@ -1720,7 +1705,7 @@ slug = "nooks"
 [[company]]
 name = "Norm AI"
 ats = "ashby"
-slug = "norm-ai"
+slug = "norm"  # renamed from norm-ai; linked from norm.ai/careers
 
 [[company]]
 name = "Normal"
@@ -1909,8 +1894,8 @@ slug = "parallel"
 
 [[company]]
 name = "Parloa"
-ats = "greenhouse"
-slug = "parloa"
+ats = "ashby"
+slug = "parloa"  # moved from Greenhouse
 
 [[company]]
 name = "Partiful"
@@ -2504,8 +2489,8 @@ slug = "Taste-Labs"
 
 [[company]]
 name = "Tavily (Acquired by Nebius)"
-ats = "ashby"
-slug = "tavily"
+ats = "greenhouse"
+slug = "tavily"  # moved from Ashby
 
 [[company]]
 name = "Teleskope"
@@ -2561,11 +2546,6 @@ slug = "thread-ai"
 name = "TigerData"
 ats = "ashby"
 slug = "TigerData"
-
-[[company]]
-name = "Tilde"
-ats = "ashby"
-slug = "tilderesearch"
 
 [[company]]
 name = "Tin Can"

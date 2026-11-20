@@ -396,3 +396,20 @@ def test_yc_page_without_data_is_an_error(monkeypatch):
 def test_yc_posted_text(text, expected):
     import datetime as dt
     assert ats._yc_posted(text, now=dt.datetime(2026, 10, 2, 18, 0, tzinfo=dt.timezone.utc)) == expected
+
+
+def test_cloudflare_challenge_fails_at_once_instead_of_backing_off(monkeypatch):
+    import email.message, urllib.error
+    from jobpoller import http
+    calls = []
+
+    def blocked(req, timeout):
+        calls.append(req.full_url)
+        h = email.message.Message()
+        h["Cf-Mitigated"] = "challenge"
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", h, None)
+    monkeypatch.setattr(http.urllib.request, "urlopen", blocked)
+    monkeypatch.setattr(http.time, "sleep", lambda s: pytest.fail("slept on a bot check"))
+    with pytest.raises(http.FetchError, match="Cloudflare bot check") as e:
+        http.get_json("https://x.example/jobs")
+    assert len(calls) == 1 and e.value.status == 429

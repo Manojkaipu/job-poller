@@ -739,8 +739,8 @@ slug = "fleek"
 
 [[company]]  # YC Summer 2025, B2B
 name = "Fleetline"
-ats = "ashby"
-slug = "fleetline"
+ats = "yc"
+slug = "fleetline"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Summer 2023, B2B
 name = "FleetWorks"
@@ -804,8 +804,8 @@ slug = "generalproximity"
 
 [[company]]  # YC Winter 2021, B2B
 name = "Gigs"
-ats = "greenhouse"
-slug = "gigs"
+ats = "ashby"
+slug = "gigs"  # moved from Greenhouse
 
 [[company]]  # YC Summer 2015, Education
 name = "GiveCampus"
@@ -939,8 +939,8 @@ slug = "hypercubic"
 
 [[company]]  # YC Fall 2025, B2B
 name = "Hyperspell"
-ats = "ashby"
-slug = "hyperspell"
+ats = "yc"
+slug = "hyperspell"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Fall 2025, Industrials
 name = "Icarus"
@@ -1049,8 +1049,8 @@ slug = "kodex"
 
 [[company]]  # YC Summer 2021, B2B
 name = "Lago"
-ats = "ashby"
-slug = "lago"
+ats = "yc"
+slug = "lago"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Winter 2026, B2B
 name = "Lance"
@@ -1091,11 +1091,6 @@ slug = "lightdash"
 name = "Limrun"
 ats = "greenhouse"
 slug = "limrun"
-
-[[company]]  # YC Fall 2024, B2B
-name = "Lingo.dev"
-ats = "ashby"
-slug = "lingodotdev"
 
 [[company]]  # YC Winter 2023, B2B
 name = "LiteLLM"
@@ -1324,8 +1319,8 @@ slug = "offdeal"
 
 [[company]]  # YC Summer 2024, B2B
 name = "Offstream"
-ats = "ashby"
-slug = "offstream"
+ats = "yc"
+slug = "offstream"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Winter 2026, Industrials
 name = "One Robot"
@@ -1644,8 +1639,8 @@ slug = "reviserobotics"
 
 [[company]]  # YC Winter 2020, B2B
 name = "Riot"
-ats = "lever"
-slug = "tryriot"
+ats = "workable"
+slug = "riot"  # moved from Lever; the account is "Riot Security", tryriot.com
 
 [[company]]  # YC Winter 2023, B2B
 name = "Rivet"
@@ -1884,8 +1879,8 @@ slug = "tank-payments"
 
 [[company]]  # YC Winter 2015, Healthcare
 name = "Tempo"
-ats = "ashby"
-slug = "tempo"
+ats = "yc"
+slug = "tempo"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Winter 2023, B2B
 name = "Tennr"
@@ -1914,8 +1909,8 @@ slug = "thundercompute"
 
 [[company]]  # YC Winter 2018, Fintech
 name = "Tilt f.k.a. Delphia"
-ats = "ashby"
-slug = "tilt"
+ats = "yc"
+slug = "delphia"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Summer 2018, Fintech
 name = "Titan"
