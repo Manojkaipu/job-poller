@@ -280,3 +280,17 @@ def test_many_failing_boards_on_an_ats_that_still_works_are_not_called_an_outage
     r = cycle(cfg)
     assert r.problems == ["fake: 3 boards failing for 1+ runs, other boards on it still work, so check each one: "
                           "HTTP 404 (A, B, C)"]
+
+
+def test_boards_behind_a_bot_check_stay_out_of_the_email(setup):
+    boards, cfg = setup
+    cfg.alert_after_outage = 1
+    cfg.companies = [Company(n, "fake", n.lower()) for n in ("A", "B", "C")]
+    for s in ("a", "b", "c"):
+        boards.jobs[s] = FetchError(f"HTTP 429 from https://{s}.example/jobs: Cloudflare bot check, not a rate limit",
+                                    429, blocked=True)
+    r = [cycle(cfg) for _ in range(3)][-1]
+    assert r.problems == [] and not r.alert_problems and all(f.blocked for f in r.fetched)
+    cfg.alert_after_blocked = 2  # still reportable when asked for
+    r = cycle(cfg)
+    assert len(r.problems) == 1 and "Cloudflare bot check" in r.problems[0]

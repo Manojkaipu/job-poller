@@ -61,6 +61,7 @@ class Config:
     workers: int = 8
     alert_after_failures: int = 3  # for a board that's gone (404, 410, 422)
     alert_after_outage: int = 24  # for anything else: maintenance pages, 5xx, 429, timeouts
+    alert_after_blocked: int = 0  # for a bot check refusing the poller (Cloudflare on Workday); 0 = never
 
 
 def load_config(path: str = "config.toml", companies_path: str | None = None) -> Config:
@@ -106,6 +107,7 @@ def load_config(path: str = "config.toml", companies_path: str | None = None) ->
         workers=s.get("workers", 8),
         alert_after_failures=s.get("alert_after_failures", 3),
         alert_after_outage=s.get("alert_after_outage", 24),
+        alert_after_blocked=s.get("alert_after_blocked", 0),
     )
 
 
@@ -117,6 +119,7 @@ class Fetched:
     seconds: float = 0.0
     partial: bool = False  # only the newest postings were read (see ats.Partial)
     gone: bool = False  # the error says the board itself is gone, not that the ATS is having a bad hour
+    blocked: bool = False  # a bot check refused the request; nothing is known about the board
 
 
 def fetch_one(c: Company) -> Fetched:
@@ -130,7 +133,8 @@ def fetch_one(c: Company) -> Fetched:
             unique.setdefault(j.id, j)
         return Fetched(c, list(unique.values()), seconds=time.monotonic() - t, partial=isinstance(jobs, Partial))
     except FetchError as e:
-        return Fetched(c, error=str(e), seconds=time.monotonic() - t, gone=e.status in GONE_STATUS)
+        return Fetched(c, error=str(e), seconds=time.monotonic() - t, gone=e.status in GONE_STATUS,
+                       blocked=e.blocked)
     except Exception as e:  # a board changing its format shouldn't take the whole run down
         return Fetched(c, error=f"{type(e).__name__}: {e}", seconds=time.monotonic() - t)
 
@@ -164,8 +168,9 @@ def run(cfg: Config, state: State, log=print) -> RunReport:
             state.record(BoardResult(key, ok=False, error=f.error), when)
             fails = state.boards[key]["failures"]
             log(f"  ! {f.company.name:28} {f.error}  (failure {fails})")
-            threshold = cfg.alert_after_failures if f.gone else cfg.alert_after_outage
-            if fails >= threshold:
+            threshold = (cfg.alert_after_blocked if f.blocked else
+                         cfg.alert_after_failures if f.gone else cfg.alert_after_outage)
+            if threshold > 0 and fails >= threshold:
                 failing[(f.company.ats, _error_kind(f.error))].append((f, fails))
                 alert_problems |= fails == threshold
             continue
@@ -227,6 +232,9 @@ def summarize(report: RunReport, log=print) -> None:
     slow = max(report.fetched, key=lambda f: f.seconds, default=None)
     log(f"{len(ok)}/{len(report.fetched)} boards fetched, {total} postings"
         + (f"; slowest {slow.company.name} {slow.seconds:.1f}s" if slow else ""))
+    blocked = [f.company.name for f in report.fetched if f.blocked]
+    if blocked:
+        log(f"{len(blocked)} board(s) refused by a bot check, left out of the email: {', '.join(blocked)}")
     if report.baselined:
         log(f"first run for {len(report.baselined)} board(s), recorded without alerting: "
             + ", ".join(f"{k} ({v})" for k, v in sorted(report.baselined.items())))

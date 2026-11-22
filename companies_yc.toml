@@ -359,8 +359,8 @@ slug = "candidhealth"
 
 [[company]]  # YC Summer 2023, Fintech
 name = "Capi Money"
-ats = "ashby"
-slug = "capimoney"
+ats = "yc"
+slug = "capi-money"  # its Ashby board is gone; it posts on Work at a Startup
 
 [[company]]  # YC Winter 2018, B2B
 name = "CaptivateIQ"

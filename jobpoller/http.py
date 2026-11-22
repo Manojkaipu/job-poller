@@ -14,9 +14,10 @@ RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
 class FetchError(Exception):
-    def __init__(self, message: str, status: int | None = None):
+    def __init__(self, message: str, status: int | None = None, blocked: bool = False):
         super().__init__(message)
         self.status = status
+        self.blocked = blocked  # refused by a bot check, not broken: says nothing about the board
 
 
 def _request(url: str, *, body: dict | None = None, accept: str = "application/json",
@@ -34,7 +35,8 @@ def _request(url: str, *, body: dict | None = None, accept: str = "application/j
             if e.headers.get("Cf-Mitigated") == "challenge":
                 # Cloudflare's bot check in front of some Workday tenants (Capital One, Salesforce, NXP
                 # in Nov 2026) answers 429 with a JavaScript page. It's not a quota, so waiting won't help.
-                raise FetchError(f"HTTP {e.code} from {url}: Cloudflare bot check, not a rate limit", e.code) from None
+                raise FetchError(f"HTTP {e.code} from {url}: Cloudflare bot check, not a rate limit", e.code,
+                                 blocked=True) from None
             if e.code not in RETRY_STATUS or attempt == RETRIES - 1:
                 raise FetchError(f"HTTP {e.code} from {url}", e.code) from None
             # A 429 without Retry-After usually means a per-minute quota: back off for real.
