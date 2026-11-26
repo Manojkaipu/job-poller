@@ -1244,3 +1244,278 @@ slug = "avride"
 name = "Intuitive Surgical"
 ats = "smartrecruiters"
 slug = "intuitive"
+
+# --- Big tech on its own careers sites, and other large H-1B sponsors -------------
+# Google, Amazon and Apple run their own careers sites (fetchers in ats.py, US postings only,
+# newest first). Meta loads its listings through a private GraphQL query and isn't covered.
+
+[[company]]
+name = "Google"
+ats = "google"
+slug = "United States"
+
+[[company]]
+name = "Amazon"
+ats = "amazon"
+slug = "software-development,machine-learning-science,data-science,research-science"  # amazon.jobs categories; the whole US board is ~10,000 postings, mostly warehouse and operations
+
+[[company]]
+name = "Apple"
+ats = "apple"
+slug = "united-states-USA"
+
+[[company]]
+name = "Microsoft"
+ats = "eightfold"
+slug = "apply.careers.microsoft.com/microsoft.com"
+
+[[company]]
+name = "Oracle"
+ats = "oracle"
+slug = "eeho.fa.us2.oraclecloud.com/CX_45001"
+
+[[company]]
+name = "PayPal"
+ats = "eightfold"
+slug = "paypal.eightfold.ai/paypal.com"
+
+[[company]]
+name = "HP"
+ats = "eightfold"
+slug = "hp.eightfold.ai/hp.com"
+
+[[company]]
+name = "Applied Materials"
+ats = "eightfold"
+slug = "careers.appliedmaterials.com/appliedmaterials.com"
+
+[[company]]
+name = "NetApp"
+ats = "successfactors"
+slug = "jobs.netapp.com"
+
+[[company]]
+name = "Fortinet"
+ats = "oracle"
+slug = "edel.fa.us2.oraclecloud.com/CX_2001"
+
+[[company]]
+name = "Zscaler"
+ats = "greenhouse"
+slug = "zscaler"
+
+[[company]]
+name = "Okta"
+ats = "greenhouse"
+slug = "okta"
+
+[[company]]
+name = "Pure Storage"
+ats = "greenhouse"
+slug = "purestorage"
+
+[[company]]
+name = "Roblox"
+ats = "greenhouse"
+slug = "roblox"
+
+[[company]]
+name = "Twitch"
+ats = "greenhouse"
+slug = "twitch"
+
+[[company]]
+name = "Spotify"
+ats = "lever"
+slug = "spotify"
+
+[[company]]
+name = "Block"
+ats = "greenhouse"
+slug = "block"
+
+[[company]]
+name = "Toast"
+ats = "greenhouse"
+slug = "toast"
+
+[[company]]
+name = "Rivian"
+ats = "jibe"
+slug = "careers.rivian.com/careers-home"
+
+[[company]]
+name = "American Express"
+ats = "oracle"
+slug = "egug.fa.us2.oraclecloud.com/CX_1"
+
+[[company]]
+name = "Citi"
+ats = "eightfold"
+slug = "citi.eightfold.ai/citi.com"
+
+[[company]]
+name = "Morgan Stanley"
+ats = "eightfold"
+slug = "morganstanley.eightfold.ai/morganstanley.com"
+
+[[company]]
+name = "Jane Street"
+ats = "greenhouse"
+slug = "janestreet"
+
+[[company]]
+name = "Hudson River Trading"
+ats = "greenhouse"
+slug = "wehrtyou"
+
+# --- Universities, hospitals and research labs -----------------------------------
+# Universities, their affiliated nonprofits and government research labs are exempt from the
+# H-1B cap: no lottery, and they can file any time of year.
+
+[[company]]
+name = "Stanford University"
+ats = "oracle"
+slug = "careersearch.stanford.edu/stanford"
+
+[[company]]
+name = "UCSF"
+ats = "oracle"
+slug = "iazuqy.fa.ocs.oraclecloud.com/CX_1"
+
+[[company]]
+name = "UCLA"
+ats = "jibe"
+slug = "jobs.ucla.edu/careers-home"
+
+[[company]]
+name = "Harvard University"
+ats = "smartrecruiters"
+slug = "HarvardUniversity"
+
+[[company]]
+name = "Duke University"
+ats = "successfactors"
+slug = "careers.duke.edu"
+
+[[company]]
+name = "Purdue University"
+ats = "successfactors"
+slug = "careers.purdue.edu"
+
+[[company]]
+name = "Mayo Clinic"
+ats = "oracle"
+slug = "fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/Mayo-US"
+
+[[company]]
+name = "Mount Sinai"
+ats = "oracle"
+slug = "ejis.fa.us6.oraclecloud.com/CX"
+
+[[company]]
+name = "Oak Ridge National Laboratory"
+ats = "successfactors"
+slug = "jobs.ornl.gov"
+
+[[company]]
+name = "Pacific Northwest National Laboratory"
+ats = "jibe"
+slug = "careers.pnnl.gov/careers-home"
+
+[[company]]
+name = "Allen Institute for AI"
+ats = "greenhouse"
+slug = "thealleninstitute"
+
+# --- Behind Workday's bot check -----------------------------------------------------
+# Copied from each one's own careers page in Nov 2026, but Cloudflare refuses every Workday
+# request from here and from GitHub's runners (see the README), so these return nothing until
+# that lifts. Big hospital boards are mostly clinical: searched for tech roles only.
+
+[[company]]
+name = "Palo Alto Networks"
+ats = "workday"
+slug = "paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers"
+
+[[company]]
+name = "CrowdStrike"
+ats = "workday"
+slug = "crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers"
+
+[[company]]
+name = "Expedia"
+ats = "workday"
+slug = "expedia.wd108.myworkdayjobs.com/search"
+
+[[company]]
+name = "Amgen"
+ats = "workday"
+slug = "amgen.wd1.myworkdayjobs.com/Careers"
+
+[[company]]
+name = "Carnegie Mellon University"
+ats = "workday"
+slug = "cmu.wd115.myworkdayjobs.com/CMU"
+
+[[company]]
+name = "Washington University in St. Louis"
+ats = "workday"
+slug = "wustl.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Penn State"
+ats = "workday"
+slug = "psu.wd1.myworkdayjobs.com/PSU_Staff"
+
+[[company]]
+name = "NASA JPL (Caltech)"
+ats = "workday"
+slug = "citjpl.wd5.myworkdayjobs.com/Jobs"
+
+[[company]]
+name = "HHMI"
+ats = "workday"
+slug = "hhmi.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Cleveland Clinic"
+ats = "workday"
+slug = "ccf.wd1.myworkdayjobs.com/ClevelandClinicCareers"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+[[company]]
+name = "Memorial Sloan Kettering"
+ats = "workday"
+slug = "msk.wd108.myworkdayjobs.com/MSKCC_Careers_Primary"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+[[company]]
+name = "Children's Hospital of Philadelphia"
+ats = "workday"
+slug = "chop.wd108.myworkdayjobs.com/CHOPExternalCareers"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+[[company]]
+name = "Dana-Farber Cancer Institute"
+ats = "workday"
+slug = "danafarber.wd5.myworkdayjobs.com/dana-farber"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+[[company]]
+name = "Intermountain Health"
+ats = "workday"
+slug = "imh.wd108.myworkdayjobs.com/IntermountainCareers"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+[[company]]
+name = "Banner Health"
+ats = "workday"
+slug = "bannerhealth.wd108.myworkdayjobs.com/Careers"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+[[company]]
+name = "HonorHealth"
+ats = "workday"
+slug = "honorhealth.wd12.myworkdayjobs.com/HonorHealth_careers"
+search = ["software engineer", "data scientist", "machine learning", "data engineer"]

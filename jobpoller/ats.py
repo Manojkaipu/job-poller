@@ -1,8 +1,8 @@
 """One fetcher per ATS. Each takes the company's board slug and returns every open posting as a Job.
 
 All endpoints here are the public, unauthenticated ones the boards themselves use to render
-careers pages. Nothing is scraped from HTML; the one page read (YC's) carries its postings as
-JSON in an attribute.
+careers pages. Nothing is scraped from HTML; the pages read (YC's, Google's and Apple's) carry
+their postings as JSON in an attribute or a script.
 """
 from __future__ import annotations
 
@@ -336,7 +336,9 @@ def _yc_posted(text: str | None, now: dt.datetime | None = None) -> str | None:
 # --- enterprise, for the few large companies worth watching --------------------------------
 
 PAGE_WORKERS = 4  # concurrent page requests within one board, for boards stuck at 10-20 per page
-EIGHTFOLD_PAGES = 20  # newest 200 postings; new ones land at the top, so 4 hours never fills this
+# Newest 100 postings; new ones land at the top, so an hourly run never fills this. 10 boards x
+# 10 pages x EIGHTFOLD_DELAY is ~7 minutes, inside the workflow's 20.
+EIGHTFOLD_PAGES = 10
 EIGHTFOLD_DELAY = 4.0  # seconds between Eightfold requests (all boards together), under its ~20/minute limit
 
 
@@ -534,6 +536,94 @@ def successfactors(slug: str, company: str) -> list[Job]:
     return out
 
 
+# --- companies on their own careers sites ----------------------------------------------------
+# Each is a search newest first, read up to a page limit as a Partial: an hourly run only ever
+# needs the top few pages, and the whole boards (Amazon's US one alone is ~10,000) are too big.
+
+AMAZON_PAGES = 3  # of 100, per category
+GOOGLE_PAGES = 10  # of 20
+APPLE_PAGES = 15  # of 20; about 2 in 3 of Apple's US postings are retail store roles
+
+
+def amazon(slug: str, company: str) -> list[Job]:
+    """amazon.jobs. slug is a comma-separated list of its job categories, as in its search URLs,
+    e.g. software-development,machine-learning-science. US postings only."""
+    out, seen = Partial(), set()
+    for cat in (c.strip() for c in slug.split(",") if c.strip()):
+        page = lambda offset, cat=cat: get_json(
+            f"https://www.amazon.jobs/en/search.json?offset={offset}&result_limit=100&sort=recent"
+            f"&normalized_country_code%5B%5D=USA&category%5B%5D={quote(cat)}")
+        first = page(0)
+        for p in _paged(first, min(first.get("hits") or 0, AMAZON_PAGES * 100), 100, page):
+            for j in p.get("jobs") or []:
+                if j.get("id_icims") and j.get("title") and j["id_icims"] not in seen:
+                    seen.add(j["id_icims"])
+                    out.append(Job(company, j["id_icims"], j["title"].strip(), f"https://www.amazon.jobs{j['job_path']}",
+                                   location=j.get("normalized_location") or j.get("location") or "",
+                                   posted=_long_date(j.get("posted_date")), department=j.get("job_category")))
+    return out
+
+
+def _long_date(s: str | None) -> str | None:
+    """"November 25, 2026" -> "2026-11-25"."""
+    try:
+        return dt.datetime.strptime((s or "").strip(), "%B %d, %Y").date().isoformat()
+    except ValueError:
+        return None
+
+
+def google(slug: str, company: str) -> list[Job]:
+    """google.com/about/careers. slug is the location filter, e.g. "United States". Each results
+    page carries its 20 postings as JSON in an AF_initDataCallback script (key ds:1)."""
+    base = f"https://www.google.com/about/careers/applications/jobs/results?location={quote(slug)}&sort_by=date"
+
+    def page(offset):
+        text = get_text(f"{base}&page={offset // 20 + 1}", accept="text/html")
+        m = re.search(r"AF_initDataCallback\(\{key: 'ds:1', hash: '\d+', data:(.*?), sideChannel:", text, re.S)
+        if not m:
+            raise FetchError(f"no ds:1 data on Google's results page for {slug}; did the layout change?")
+        return json.loads(m.group(1))
+
+    first = page(0)
+    total = first[2] if len(first) > 2 and isinstance(first[2], int) else 0
+    out = Partial()
+    for p in _paged(first, min(total, GOOGLE_PAGES * 20), 20, page):
+        for r in p[0] or []:
+            # [0] id, [1] title, [7] team, [9] locations, [14] published (seconds, nanos): a
+            # repost has an old created time in [12] but is new to this list.
+            when = r[14] if len(r) > 14 and r[14] else None
+            out.append(Job(company, str(r[0]), r[1].strip(),
+                           f"https://www.google.com/about/careers/applications/jobs/results/{r[0]}",
+                           location=_join(*(l[0] for l in r[9] or [] if l and isinstance(l[0], str))),
+                           posted=_ms_date(when[0] * 1000) if when else None, department=r[7]))
+    return out
+
+
+def apple(slug: str, company: str) -> list[Job]:
+    """jobs.apple.com. slug is the location key from its search URLs, e.g. united-states-USA. Each
+    search page carries its 20 results as JSON in window.__staticRouterHydrationData."""
+    def page(offset):
+        text = get_text(f"https://jobs.apple.com/en-us/search?sort=newest&location={quote(slug)}"
+                        f"&page={offset // 20 + 1}", accept="text/html")
+        m = re.search(r'window\.__staticRouterHydrationData = JSON\.parse\("(.*?)"\);', text, re.S)
+        if not m:
+            raise FetchError(f"no hydration data on Apple's search page for {slug}; did the layout change?")
+        return json.loads(json.loads(f'"{m.group(1)}"'))["loaderData"]["search"]
+
+    first = page(0)
+    out = Partial()
+    for p in _paged(first, min(first.get("totalRecords") or 0, APPLE_PAGES * 20), 20, page):
+        for r in p.get("searchResults") or []:
+            out.append(Job(company, r["id"], r["postingTitle"].strip(),
+                           f"https://jobs.apple.com/en-us/details/{r['positionId']}/{r.get('transformedPostingTitle', '')}",
+                           location=_join(*(_place(l.get("name"), l.get("countryName")) for l in r.get("locations") or [])),
+                           remote=r.get("homeOffice") or None,
+                           # nanoseconds, which fromisoformat won't take
+                           posted=_date(re.sub(r"(\.\d{6})\d+", r"\1", r.get("postDateInGMT") or "")),
+                           department=(r.get("team") or {}).get("teamName")))
+    return out
+
+
 def _workday_location(j: dict) -> str:
     """Workday shows multi-city postings as just "2 Locations"; the primary one is in the job's
     path, e.g. /job/India-Gurugram/... or /job/US-CA-Santa-Clara/..."""
@@ -560,6 +650,7 @@ FETCHERS = {
     "breezy": breezy, "pinpoint": pinpoint, "rippling": rippling, "gem": gem, "dover": dover,
     "manatal": manatal, "teamtailor": teamtailor, "workday": workday, "eightfold": eightfold,
     "oracle": oracle, "ukg": ukg, "jibe": jibe, "successfactors": successfactors, "yc": yc,
+    "amazon": amazon, "google": google, "apple": apple,
 }
 
 # Public board URL per ATS, for the discovery helper and for humans checking a slug.
@@ -582,6 +673,9 @@ BOARD_URL = {
     "jibe": "https://{slug}/jobs",
     "successfactors": "https://{slug}/search/",
     "yc": "https://www.ycombinator.com/companies/{slug}/jobs",
+    "amazon": "https://www.amazon.jobs/en/search?sort=recent&country%5B%5D=USA",
+    "google": "https://www.google.com/about/careers/applications/jobs/results?location={slug}&sort_by=date",
+    "apple": "https://jobs.apple.com/en-us/search?sort=newest&location={slug}",
 }
 
 

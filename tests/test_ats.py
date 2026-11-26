@@ -413,3 +413,81 @@ def test_cloudflare_challenge_fails_at_once_instead_of_backing_off(monkeypatch):
     with pytest.raises(http.FetchError, match="Cloudflare bot check") as e:
         http.get_json("https://x.example/jobs")
     assert len(calls) == 1 and e.value.status == 429
+
+
+# --- own careers sites: shapes recorded from the live pages in Nov 2026, trimmed ---------------
+
+def test_amazon_reads_each_category_newest_first_and_dedupes(monkeypatch):
+    urls = []
+
+    def fake(url, **kw):
+        urls.append(url)
+        offset = int(url.split("offset=")[1].split("&")[0])
+        cat = url.split("category%5B%5D=")[1]
+        n = min(100, 150 - offset) if cat == "software-development" else 1
+        return {"hits": 150 if cat == "software-development" else 1, "jobs": [
+            {"id_icims": "10609853" if cat != "software-development" else f"{offset + i}",
+             "title": "Data Scientist, Discovery & Recommendations ", "job_path": "/en/jobs/10609853/data-scientist",
+             "normalized_location": "San Francisco, California, USA", "posted_date": "November 25, 2026",
+             "job_category": "Data Science"} for i in range(n)]}
+
+    monkeypatch.setattr(ats, "get_json", fake)
+    jobs = ats.amazon("software-development, data-science,machine-learning-science", "Amazon")
+    assert isinstance(jobs, ats.Partial) and len(jobs) == 151  # the same posting in two categories counts once
+    assert "sort=recent" in urls[0] and "normalized_country_code%5B%5D=USA" in urls[0]
+    j = jobs[-1]
+    assert (j.id, j.title, j.posted, j.location) == ("10609853", "Data Scientist, Discovery & Recommendations",
+                                                     "2026-11-25", "San Francisco, California, USA")
+    assert j.url == "https://www.amazon.jobs/en/jobs/10609853/data-scientist"
+
+
+def test_google_reads_the_ds1_script(monkeypatch):
+    row = ["143366934228804294", "Software Engineer, Search ", "https://www.google.com/about/careers/applications/signin",
+           [None, "..."], [None, "..."], "projects/x", None, "Google", "en-US",
+           [["Mountain View, CA, USA", ["Mountain View, CA, USA"], "Mountain View", None, "CA", "US"],
+            ["New York, NY, USA", ["New York, NY, USA"], "New York", None, "NY", "US"]],
+           [None, "..."], [2, 3], [1750000000, 0], [1795682308, 0], [1795682308, 510000000]]
+    pages = []
+
+    def fake(url, **kw):
+        pages.append(url)
+        n = int(url.split("page=")[1])
+        data = json.dumps([[[f"{n}{i}", *row[1:]] for i in range(20 if n < 2 else 5)], None, 25, 20])
+        return f"<script>AF_initDataCallback({{key: 'ds:1', hash: '2', data:{data}, sideChannel: {{}}}});</script>"
+
+    monkeypatch.setattr(ats, "get_text", fake)
+    jobs = ats.google("United States", "Google")
+    assert isinstance(jobs, ats.Partial) and len(jobs) == 25 and len(pages) == 2
+    assert "location=United%20States&sort_by=date&page=1" in pages[0]
+    j = jobs[0]
+    assert j.title == "Software Engineer, Search" and j.location == "Mountain View, CA, USA | New York, NY, USA"
+    assert j.posted == "2026-11-26T08:38:28Z"  # [14], published, not the older created time of a repost
+    assert j.url == "https://www.google.com/about/careers/applications/jobs/results/10"
+
+
+def test_google_layout_change_is_a_fetch_error(monkeypatch):
+    monkeypatch.setattr(ats, "get_text", lambda url, **kw: "<html>nothing here</html>")
+    with pytest.raises(ats.FetchError, match="layout"):
+        ats.google("United States", "Google")
+
+
+def test_apple_reads_the_hydration_data(monkeypatch):
+    res = {"id": "200690507-0836", "positionId": "200690507", "postingTitle": "ML Engineer - Siri ",
+           "transformedPostingTitle": "ml-engineer-siri", "postDateInGMT": "2026-11-25T18:06:51.046103931Z",
+           "locations": [{"name": "Cupertino", "countryName": "United States of America"}],
+           "team": {"teamName": "Machine Learning and AI"}, "homeOffice": False}
+
+    def fake(url, **kw):
+        n = int(url.split("page=")[1])
+        data = {"loaderData": {"search": {"totalRecords": 30, "searchResults": [
+            {**res, "id": f"{n}-{i}"} for i in range(20 if n == 1 else 10)]}}}
+        escaped = json.dumps(json.dumps(data))[1:-1]  # a JSON string inside JSON.parse("...")
+        return f'<script>window.__staticRouterHydrationData = JSON.parse("{escaped}");</script>'
+
+    monkeypatch.setattr(ats, "get_text", fake)
+    jobs = ats.apple("united-states-USA", "Apple")
+    assert isinstance(jobs, ats.Partial) and len(jobs) == 30
+    j = jobs[0]
+    assert (j.title, j.location, j.posted, j.department) == (
+        "ML Engineer - Siri", "Cupertino, United States of America", "2026-11-25T18:06:51Z", "Machine Learning and AI")
+    assert j.url == "https://jobs.apple.com/en-us/details/200690507/ml-engineer-siri"
