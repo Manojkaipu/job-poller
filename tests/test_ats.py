@@ -354,9 +354,9 @@ def test_jibe_pages_and_joins_locations(monkeypatch):
     assert single.location == "Atlanta, Georgia, United States"
 
 
-def test_jibe_rejects_slug_without_path():
-    with pytest.raises(ats.FetchError, match="host/path"):
-        ats.jibe("careers.amd.com", "AMD")
+def test_jibe_job_pages_at_the_root(monkeypatch):
+    monkeypatch.setattr(ats, "get_json", lambda url, **kw: {**load("jibe"), "totalCount": 2})
+    assert ats.jibe("careers.ice.com", "ICE")[0].url == "https://careers.ice.com/jobs/53640"
 
 
 def test_successfactors_rss(monkeypatch):

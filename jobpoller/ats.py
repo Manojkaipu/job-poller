@@ -336,9 +336,9 @@ def _yc_posted(text: str | None, now: dt.datetime | None = None) -> str | None:
 # --- enterprise, for the few large companies worth watching --------------------------------
 
 PAGE_WORKERS = 4  # concurrent page requests within one board, for boards stuck at 10-20 per page
-# Newest 100 postings; new ones land at the top, so an hourly run never fills this. 10 boards x
-# 10 pages x EIGHTFOLD_DELAY is ~7 minutes, inside the workflow's 20.
-EIGHTFOLD_PAGES = 10
+# Newest 80 postings; new ones land at the top, so an hourly run never fills this. 14 boards x
+# 8 pages x EIGHTFOLD_DELAY is ~7.5 minutes, inside the workflow's 30.
+EIGHTFOLD_PAGES = 8
 EIGHTFOLD_DELAY = 4.0  # seconds between Eightfold requests (all boards together), under its ~20/minute limit
 
 
@@ -490,10 +490,10 @@ def oracle(slug: str, company: str) -> list[Job]:
 
 def jibe(slug: str, company: str) -> list[Job]:
     """Jibe (iCIMS Talent Cloud) careers sites. slug is the site host and the path its job pages
-    live under, e.g. careers.amd.com/careers-home for careers.amd.com/careers-home/jobs/93267."""
-    host, _, prefix = slug.partition("/")
-    if not prefix:
-        raise FetchError(f"jibe slug should look like host/path, e.g. careers.amd.com/careers-home, got {slug!r}")
+    live under, e.g. careers.amd.com/careers-home for careers.amd.com/careers-home/jobs/93267, or
+    just the host when they're at the root (careers.ice.com/jobs/13827)."""
+    host, _, prefix = slug.strip("/").partition("/")
+    root = f"https://{host}/{prefix}".rstrip("/")
     page = lambda n: get_json(f"https://{host}/api/jobs?page={n // 100 + 1}&limit=100&sortBy=posted_date&descending=true")
     first = page(0)
     total = first.get("totalCount") or 0
@@ -504,7 +504,7 @@ def jibe(slug: str, company: str) -> list[Job]:
             extra = j.get("additional_locations") or []
             places = [_place(l.get("city"), l.get("state"), l.get("country"))
                       for l in [j, *(extra if isinstance(extra, list) else [extra])]]
-            out.append(Job(company, str(j["slug"]), j["title"].strip(), f"https://{host}/{prefix}/jobs/{j['slug']}",
+            out.append(Job(company, str(j["slug"]), j["title"].strip(), f"{root}/jobs/{j['slug']}",
                            location=_join(*places) or j.get("full_location", ""),
                            posted=_date((j.get("posted_date") or "").replace("+0000", "+00:00")),
                            department=_first(j.get("category"))))

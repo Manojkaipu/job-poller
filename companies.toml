@@ -301,11 +301,6 @@ ats = "lever"
 slug = "zoox"
 
 [[company]]
-name = "Anduril"
-ats = "greenhouse"
-slug = "andurilindustries"
-
-[[company]]
 name = "Shield AI"
 ats = "lever"
 slug = "shieldai"
@@ -1519,3 +1514,1119 @@ name = "HonorHealth"
 ats = "workday"
 slug = "honorhealth.wd12.myworkdayjobs.com/HonorHealth_careers"
 search = ["software engineer", "data scientist", "machine learning", "data engineer"]
+
+# --- Fintech: banks, cards, credit bureaus, brokerages, insurers and exchanges -----------
+# Found on 2026-11-27 from each one's careers page. Capital One, Visa, Mastercard and American Express
+# are above; Bank of America is on Workday (behind its bot check, see the README) and isn't listed.
+
+[[company]]
+name = "BNY"
+ats = "oracle"
+slug = "eofe.fa.us2.oraclecloud.com/BNY-Careers"
+
+[[company]]
+name = "Citizens Bank"
+ats = "oracle"
+slug = "hcgn.fa.us2.oraclecloud.com/CX_1"
+
+[[company]]
+name = "Navy Federal Credit Union"
+ats = "oracle"
+slug = "jobs.navyfederal.org/nfcu"
+
+[[company]]
+name = "First Citizens Bank"
+ats = "jibe"
+slug = "jobs.firstcitizens.com"
+
+[[company]]
+name = "Chubb"
+ats = "oracle"
+slug = "fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001"
+
+[[company]]
+name = "State Farm"
+ats = "jibe"
+slug = "jobs.statefarm.com/main"
+
+[[company]]
+name = "Aon"
+ats = "jibe"
+slug = "jobs.aon.com"
+
+[[company]]
+name = "Northwestern Mutual"
+ats = "smartrecruiters"
+slug = "NorthwesternMutual"
+
+[[company]]
+name = "Experian"
+ats = "smartrecruiters"
+slug = "Experian"
+
+[[company]]
+name = "S&P Global"
+ats = "jibe"
+slug = "careers.spglobal.com"
+
+[[company]]
+name = "Intercontinental Exchange"
+ats = "jibe"
+slug = "careers.ice.com"
+
+[[company]]
+name = "Nasdaq"
+ats = "greenhouse"
+slug = "nasdaq"
+
+[[company]]
+name = "Paychex"
+ats = "jibe"
+slug = "careers.paychex.com/careers"
+
+# --- Fintech startups and growth-stage ---------------------------------------------------
+# Found with `discover` on 2026-11-27. Namesakes dropped by their sample titles: Current, Circle, Sila,
+# Ladder, Ethos, Alma, Vouch, Wise's Greenhouse board and Alloy's Lever board.
+
+[[company]]
+name = "SoFi"
+ats = "greenhouse"
+slug = "sofi"
+
+[[company]]
+name = "Wise"
+ats = "smartrecruiters"
+slug = "wise"
+
+[[company]]
+name = "Nubank"
+ats = "ashby"
+slug = "nubank"
+
+[[company]]
+name = "Dave"
+ats = "ashby"
+slug = "dave"
+
+[[company]]
+name = "Upstart"
+ats = "greenhouse"
+slug = "upstart"
+
+[[company]]
+name = "Carta"
+ats = "greenhouse"
+slug = "carta"
+
+[[company]]
+name = "Betterment"
+ats = "greenhouse"
+slug = "betterment"
+
+[[company]]
+name = "Wealthfront"
+ats = "lever"
+slug = "wealthfront"
+
+[[company]]
+name = "Acorns"
+ats = "ashby"
+slug = "acorns"
+
+[[company]]
+name = "Public"
+ats = "greenhouse"
+slug = "public"
+
+[[company]]
+name = "Webull"
+ats = "rippling"
+slug = "webull"
+
+[[company]]
+name = "DriveWealth"
+ats = "ashby"
+slug = "drivewealth"
+
+[[company]]
+name = "DriveWealth"
+ats = "greenhouse"
+slug = "drivewealth"
+
+[[company]]
+name = "Tastytrade"
+ats = "greenhouse"
+slug = "tastytrade"
+
+[[company]]
+name = "Altruist"
+ats = "greenhouse"
+slug = "altruist"
+
+[[company]]
+name = "Atomic Invest"
+ats = "ashby"
+slug = "atomic-invest"
+
+[[company]]
+name = "Yieldstreet"
+ats = "rippling"
+slug = "yieldstreet"
+
+[[company]]
+name = "Wealthsimple"
+ats = "ashby"
+slug = "wealthsimple"
+
+[[company]]
+name = "Polymarket"
+ats = "ashby"
+slug = "polymarket"
+
+[[company]]
+name = "Bilt"
+ats = "gem"
+slug = "bilt"
+
+[[company]]
+name = "Expensify"
+ats = "ashby"
+slug = "expensify"
+
+[[company]]
+name = "Treasury Prime"
+ats = "greenhouse"
+slug = "treasuryprime"
+
+[[company]]
+name = "Synctera"
+ats = "ashby"
+slug = "synctera"
+
+[[company]]
+name = "Highnote"
+ats = "greenhouse"
+slug = "highnote"
+
+[[company]]
+name = "Adyen"
+ats = "greenhouse"
+slug = "adyen"
+
+[[company]]
+name = "Payoneer"
+ats = "greenhouse"
+slug = "payoneer"
+
+[[company]]
+name = "Nium"
+ats = "lever"
+slug = "nium"
+
+[[company]]
+name = "Airwallex"
+ats = "ashby"
+slug = "airwallex"
+
+[[company]]
+name = "Sezzle"
+ats = "greenhouse"
+slug = "sezzle"
+
+[[company]]
+name = "Mission Lane"
+ats = "greenhouse"
+slug = "missionlane"
+
+[[company]]
+name = "Greenlight"
+ats = "lever"
+slug = "greenlight"
+
+[[company]]
+name = "Step"
+ats = "greenhouse"
+slug = "step"
+
+[[company]]
+name = "Branch"
+ats = "greenhouse"
+slug = "branch"
+
+[[company]]
+name = "NerdWallet"
+ats = "ashby"
+slug = "nerdwallet"
+
+[[company]]
+name = "Credible"
+ats = "greenhouse"
+slug = "credible"
+
+[[company]]
+name = "Upgrade"
+ats = "greenhouse"
+slug = "upgrade"
+
+[[company]]
+name = "Oportun"
+ats = "greenhouse"
+slug = "oportun"
+
+[[company]]
+name = "Earnin"
+ats = "greenhouse"
+slug = "earnin"
+
+[[company]]
+name = "DailyPay"
+ats = "ashby"
+slug = "dailypay"
+
+[[company]]
+name = "Payactiv"
+ats = "lever"
+slug = "payactiv"
+
+[[company]]
+name = "Meow"
+ats = "ashby"
+slug = "meow"
+
+[[company]]
+name = "Novo"
+ats = "ashby"
+slug = "novo"
+
+[[company]]
+name = "Figure"
+ats = "greenhouse"
+slug = "figure"
+
+[[company]]
+name = "Blend"
+ats = "greenhouse"
+slug = "blend"
+
+[[company]]
+name = "Ocrolus"
+ats = "ashby"
+slug = "ocrolus"
+
+[[company]]
+name = "Zest AI"
+ats = "greenhouse"
+slug = "zestai"
+
+[[company]]
+name = "Pagaya"
+ats = "greenhouse"
+slug = "pagaya"
+
+[[company]]
+name = "Argyle"
+ats = "rippling"
+slug = "argyle"
+
+[[company]]
+name = "Sardine"
+ats = "ashby"
+slug = "sardine"
+
+[[company]]
+name = "Alloy"
+ats = "greenhouse"
+slug = "alloy"
+
+[[company]]
+name = "Socure"
+ats = "ashby"
+slug = "socure"
+
+[[company]]
+name = "Riskified"
+ats = "greenhouse"
+slug = "riskified"
+
+[[company]]
+name = "Forter"
+ats = "greenhouse"
+slug = "forter"
+
+[[company]]
+name = "Feedzai"
+ats = "greenhouse"
+slug = "feedzai"
+
+[[company]]
+name = "Trulioo"
+ats = "ashby"
+slug = "trulioo"
+
+[[company]]
+name = "Jumio"
+ats = "greenhouse"
+slug = "jumio"
+
+[[company]]
+name = "Prove"
+ats = "greenhouse"
+slug = "prove"
+
+[[company]]
+name = "Spreedly"
+ats = "rippling"
+slug = "spreedly"
+
+[[company]]
+name = "Codat"
+ats = "ashby"
+slug = "codat"
+
+[[company]]
+name = "Paddle"
+ats = "ashby"
+slug = "paddle"
+
+[[company]]
+name = "Recurly"
+ats = "workable"
+slug = "recurly"
+
+[[company]]
+name = "Zuora"
+ats = "greenhouse"
+slug = "zuora"
+
+[[company]]
+name = "Justworks"
+ats = "greenhouse"
+slug = "justworks"
+
+[[company]]
+name = "Lemonade"
+ats = "ashby"
+slug = "lemonade"
+
+[[company]]
+name = "Coalition"
+ats = "greenhouse"
+slug = "coalition"
+
+[[company]]
+name = "At-Bay"
+ats = "greenhouse"
+slug = "atbay"
+
+[[company]]
+name = "Pie Insurance"
+ats = "greenhouse"
+slug = "pieinsurance"
+
+[[company]]
+name = "Bestow"
+ats = "ashby"
+slug = "bestow"
+
+[[company]]
+name = "Gemini"
+ats = "greenhouse"
+slug = "gemini"
+
+[[company]]
+name = "Fireblocks"
+ats = "greenhouse"
+slug = "fireblocks"
+
+[[company]]
+name = "Paxos"
+ats = "ashby"
+slug = "paxos"
+
+[[company]]
+name = "BitGo"
+ats = "greenhouse"
+slug = "bitgo"
+
+[[company]]
+name = "Ripple"
+ats = "greenhouse"
+slug = "ripple"
+
+[[company]]
+name = "Consensys"
+ats = "greenhouse"
+slug = "consensys"
+
+[[company]]
+name = "Consensys"
+ats = "ashby"
+slug = "consensys"
+
+[[company]]
+name = "OpenSea"
+ats = "ashby"
+slug = "opensea"
+
+[[company]]
+name = "Uniswap Labs"
+ats = "ashby"
+slug = "uniswap"
+
+[[company]]
+name = "Alchemy"
+ats = "ashby"
+slug = "alchemy"
+
+# --- Trading firms, hedge funds and quant shops ------------------------------------------
+# Found with `discover` on 2026-11-27. Many post campus and Asia/Europe roles; the US filter drops those.
+
+[[company]]
+name = "Jump Trading"
+ats = "greenhouse"
+slug = "jumptrading"
+
+[[company]]
+name = "Tower Research Capital"
+ats = "greenhouse"
+slug = "towerresearchcapital"
+
+[[company]]
+name = "Akuna Capital"
+ats = "greenhouse"
+slug = "akunacapital"
+
+[[company]]
+name = "Point72"
+ats = "greenhouse"
+slug = "point72"
+
+[[company]]
+name = "AQR"
+ats = "greenhouse"
+slug = "aqr"
+
+[[company]]
+name = "WorldQuant"
+ats = "greenhouse"
+slug = "worldquant"
+
+[[company]]
+name = "Squarepoint Capital"
+ats = "greenhouse"
+slug = "squarepointcapital"
+
+[[company]]
+name = "Voleon"
+ats = "ashby"
+slug = "voleon"
+
+[[company]]
+name = "PDT Partners"
+ats = "greenhouse"
+slug = "pdtpartners"
+
+[[company]]
+name = "Schonfeld"
+ats = "greenhouse"
+slug = "schonfeld"
+
+[[company]]
+name = "Belvedere Trading"
+ats = "lever"
+slug = "belvederetrading"
+
+[[company]]
+name = "Geneva Trading"
+ats = "greenhouse"
+slug = "genevatrading"
+
+[[company]]
+name = "Flow Traders"
+ats = "greenhouse"
+slug = "flowtraders"
+
+[[company]]
+name = "Engineers Gate"
+ats = "greenhouse"
+slug = "engineersgate"
+
+[[company]]
+name = "Man Group"
+ats = "greenhouse"
+slug = "mangroup"
+
+# --- Healthcare: insurers, health systems, labs, pharma and medtech ----------------------
+# Found on 2026-11-27 from each one's careers page. Clinical-heavy; the title filter keeps the tech roles.
+
+[[company]]
+name = "Molina Healthcare"
+ats = "oracle"
+slug = "hckd.fa.us2.oraclecloud.com/CX_1"
+
+[[company]]
+name = "Providence"
+ats = "oracle"
+slug = "evac.fa.us2.oraclecloud.com/CX_1"
+
+[[company]]
+name = "Ascension"
+ats = "oracle"
+slug = "ibpcjb.fa.ocs.oraclecloud.com/CX_1004"
+
+[[company]]
+name = "Northwell Health"
+ats = "oracle"
+slug = "eppr.fa.us2.oraclecloud.com/CX_2"
+
+[[company]]
+name = "Cedars-Sinai"
+ats = "oracle"
+slug = "hdkk.fa.us6.oraclecloud.com/CX_1"
+
+[[company]]
+name = "Texas Children's Hospital"
+ats = "oracle"
+slug = "eohh.fa.us2.oraclecloud.com/CX"
+
+[[company]]
+name = "Quest Diagnostics"
+ats = "oracle"
+slug = "hdox.fa.us6.oraclecloud.com/CX_1"
+
+[[company]]
+name = "Scripps Research"
+ats = "smartrecruiters"
+slug = "ScrippsResearch"
+
+[[company]]
+name = "AbbVie"
+ats = "smartrecruiters"
+slug = "AbbVie"
+
+[[company]]
+name = "AstraZeneca"
+ats = "eightfold"
+slug = "astrazeneca.eightfold.ai/astrazeneca.com"
+
+[[company]]
+name = "Boston Scientific"
+ats = "successfactors"
+slug = "jobs.bostonscientific.com"
+
+[[company]]
+name = "Dexcom"
+ats = "eightfold"
+slug = "careers.dexcom.com/dexcom.com"
+
+# --- Health tech and AI-for-bio startups -------------------------------------------------
+# Found with `discover` on 2026-11-27. Namesakes dropped: Fathom, Dandelion (a drilling company).
+
+[[company]]
+name = "Oscar Health"
+ats = "greenhouse"
+slug = "oscar"
+
+[[company]]
+name = "Clover Health"
+ats = "greenhouse"
+slug = "cloverhealth"
+
+[[company]]
+name = "Devoted Health"
+ats = "smartrecruiters"
+slug = "devotedhealth"
+
+[[company]]
+name = "Ro"
+ats = "lever"
+slug = "ro"
+
+[[company]]
+name = "Hims & Hers"
+ats = "ashby"
+slug = "hims-and-hers"
+
+[[company]]
+name = "Headway"
+ats = "ashby"
+slug = "headway"
+
+[[company]]
+name = "Lyra Health"
+ats = "lever"
+slug = "lyrahealth"
+
+[[company]]
+name = "Talkspace"
+ats = "greenhouse"
+slug = "talkspace"
+
+[[company]]
+name = "Calm"
+ats = "greenhouse"
+slug = "calm"
+
+[[company]]
+name = "Omada Health"
+ats = "greenhouse"
+slug = "omadahealth"
+
+[[company]]
+name = "Virta Health"
+ats = "ashby"
+slug = "virtahealth"
+
+[[company]]
+name = "Hinge Health"
+ats = "ashby"
+slug = "hinge-health"
+
+[[company]]
+name = "Sword Health"
+ats = "greenhouse"
+slug = "swordhealth"
+
+[[company]]
+name = "Flatiron Health"
+ats = "greenhouse"
+slug = "flatironhealth"
+
+[[company]]
+name = "Komodo Health"
+ats = "greenhouse"
+slug = "komodohealth"
+
+[[company]]
+name = "Truveta"
+ats = "greenhouse"
+slug = "truveta"
+
+[[company]]
+name = "Arcadia"
+ats = "lever"
+slug = "arcadia"
+
+[[company]]
+name = "Health Gorilla"
+ats = "ashby"
+slug = "healthgorilla"
+
+[[company]]
+name = "Ambience Healthcare"
+ats = "ashby"
+slug = "ambiencehealthcare"
+
+[[company]]
+name = "Suki"
+ats = "greenhouse"
+slug = "suki"
+
+[[company]]
+name = "Nabla"
+ats = "ashby"
+slug = "nabla"
+
+[[company]]
+name = "Notable"
+ats = "ashby"
+slug = "notable"
+
+[[company]]
+name = "Infinitus"
+ats = "ashby"
+slug = "infinitus"
+
+[[company]]
+name = "AKASA"
+ats = "ashby"
+slug = "akasa"
+
+[[company]]
+name = "SmarterDx"
+ats = "greenhouse"
+slug = "smarterdx"
+
+[[company]]
+name = "CodaMetrix"
+ats = "ashby"
+slug = "codametrix"
+
+[[company]]
+name = "Regard"
+ats = "ashby"
+slug = "regard"
+
+[[company]]
+name = "Commure"
+ats = "ashby"
+slug = "commure"
+
+[[company]]
+name = "Zocdoc"
+ats = "greenhouse"
+slug = "zocdoc"
+
+[[company]]
+name = "Doximity"
+ats = "greenhouse"
+slug = "doximity"
+
+[[company]]
+name = "Carbon Health"
+ats = "rippling"
+slug = "carbon-health"
+
+[[company]]
+name = "Color Health"
+ats = "ashby"
+slug = "color-health"
+
+[[company]]
+name = "Included Health"
+ats = "lever"
+slug = "includedhealth"
+
+[[company]]
+name = "Garner Health"
+ats = "greenhouse"
+slug = "garnerhealth"
+
+[[company]]
+name = "Nomi Health"
+ats = "lever"
+slug = "nomihealth"
+
+[[company]]
+name = "Galileo Health"
+ats = "greenhouse"
+slug = "galileo"
+
+[[company]]
+name = "Papa"
+ats = "greenhouse"
+slug = "papa"
+
+[[company]]
+name = "Honor"
+ats = "greenhouse"
+slug = "honor"
+
+[[company]]
+name = "Maven Clinic"
+ats = "greenhouse"
+slug = "mavenclinic"
+
+[[company]]
+name = "Tia"
+ats = "greenhouse"
+slug = "tia"
+
+[[company]]
+name = "Parsley Health"
+ats = "greenhouse"
+slug = "parsleyhealth"
+
+[[company]]
+name = "Oura"
+ats = "greenhouse"
+slug = "oura"
+
+[[company]]
+name = "Whoop"
+ats = "ashby"
+slug = "whoop"
+
+[[company]]
+name = "Butterfly Network"
+ats = "greenhouse"
+slug = "butterflynetwork"
+
+[[company]]
+name = "Zus Health"
+ats = "ashby"
+slug = "zus-health"
+
+[[company]]
+name = "Healthie"
+ats = "greenhouse"
+slug = "healthie"
+
+[[company]]
+name = "Canvas Medical"
+ats = "lever"
+slug = "canvasmedical"
+
+[[company]]
+name = "Canvas Medical"
+ats = "ashby"
+slug = "canvas-medical"
+
+[[company]]
+name = "Elation Health"
+ats = "greenhouse"
+slug = "elationhealth"
+
+[[company]]
+name = "Develop Health"
+ats = "ashby"
+slug = "develop-health"
+
+[[company]]
+name = "Luma Health"
+ats = "greenhouse"
+slug = "lumahealth"
+
+[[company]]
+name = "Dandelion Health"
+ats = "ashby"
+slug = "dandelionhealth"
+
+[[company]]
+name = "Two Chairs"
+ats = "greenhouse"
+slug = "twochairs"
+
+[[company]]
+name = "Grow Therapy"
+ats = "ashby"
+slug = "grow-therapy"
+
+[[company]]
+name = "Rula"
+ats = "ashby"
+slug = "rula"
+
+[[company]]
+name = "SonderMind"
+ats = "ashby"
+slug = "sondermind"
+
+[[company]]
+name = "Octave"
+ats = "greenhouse"
+slug = "octave"
+
+[[company]]
+name = "Charlie Health"
+ats = "greenhouse"
+slug = "charliehealth"
+
+[[company]]
+name = "Equip"
+ats = "ashby"
+slug = "equip"
+
+[[company]]
+name = "Bicycle Health"
+ats = "greenhouse"
+slug = "bicyclehealth"
+
+[[company]]
+name = "Workit Health"
+ats = "greenhouse"
+slug = "workithealth"
+
+[[company]]
+name = "Natera"
+ats = "greenhouse"
+slug = "natera"
+
+[[company]]
+name = "Freenome"
+ats = "greenhouse"
+slug = "freenome"
+
+[[company]]
+name = "PathAI"
+ats = "greenhouse"
+slug = "pathai"
+
+[[company]]
+name = "Owkin"
+ats = "ashby"
+slug = "owkin"
+
+[[company]]
+name = "Insitro"
+ats = "ashby"
+slug = "insitro"
+
+[[company]]
+name = "Isomorphic Labs"
+ats = "greenhouse"
+slug = "isomorphiclabs"
+
+[[company]]
+name = "Xaira Therapeutics"
+ats = "greenhouse"
+slug = "xairatherapeutics"
+
+[[company]]
+name = "Generate Biomedicines"
+ats = "greenhouse"
+slug = "generatebiomedicines"
+
+[[company]]
+name = "Formation Bio"
+ats = "ashby"
+slug = "formationbio"
+
+[[company]]
+name = "Pathos AI"
+ats = "rippling"
+slug = "pathos"
+
+[[company]]
+name = "Pathos AI"
+ats = "ashby"
+slug = "pathos"
+
+[[company]]
+name = "Inceptive"
+ats = "greenhouse"
+slug = "inceptive"
+
+[[company]]
+name = "Iambic Therapeutics"
+ats = "ashby"
+slug = "iambic-therapeutics"
+
+[[company]]
+name = "Dyno Therapeutics"
+ats = "greenhouse"
+slug = "dynotherapeutics"
+
+[[company]]
+name = "Ginkgo Bioworks"
+ats = "greenhouse"
+slug = "ginkgobioworks"
+
+[[company]]
+name = "Twist Bioscience"
+ats = "greenhouse"
+slug = "twistbioscience"
+
+[[company]]
+name = "Strand Therapeutics"
+ats = "greenhouse"
+slug = "strandtherapeutics"
+
+[[company]]
+name = "Arc Institute"
+ats = "greenhouse"
+slug = "arcinstitute"
+
+[[company]]
+name = "Chan Zuckerberg Initiative"
+ats = "greenhouse"
+slug = "chanzuckerberginitiative"
+
+# --- Agriculture and ag tech -------------------------------------------------------------
+# Big names from their careers pages, startups with `discover`, on 2026-11-27. Cargill isn't here: its
+# SuccessFactors site has no feed. Halter posts mostly in South America; the US filter drops those.
+
+[[company]]
+name = "John Deere"
+ats = "eightfold"
+slug = "careers.deere.com/johndeere.com"
+
+[[company]]
+name = "Corteva"
+ats = "eightfold"
+slug = "corteva.eightfold.ai/corteva.com"
+
+[[company]]
+name = "Bunge"
+ats = "successfactors"
+slug = "jobs.bunge.com"
+
+[[company]]
+name = "CNH"
+ats = "successfactors"
+slug = "join.cnh.com"
+
+[[company]]
+name = "AGCO"
+ats = "successfactors"
+slug = "careers.agcocorp.com"
+
+[[company]]
+name = "Simplot"
+ats = "successfactors"
+slug = "careers.simplot.com"
+
+[[company]]
+name = "Syngenta"
+ats = "smartrecruiters"
+slug = "SyngentaGroup"
+
+[[company]]
+name = "Planet Labs"
+ats = "greenhouse"
+slug = "planetlabs"
+
+[[company]]
+name = "Indigo Ag"
+ats = "ashby"
+slug = "indigo"
+
+[[company]]
+name = "Pivot Bio"
+ats = "greenhouse"
+slug = "pivotbio"
+
+[[company]]
+name = "Farmers Business Network"
+ats = "gem"
+slug = "farmers-business-network"
+
+[[company]]
+name = "Arable"
+ats = "lever"
+slug = "arable"
+
+[[company]]
+name = "Aigen"
+ats = "lever"
+slug = "aigen"
+
+[[company]]
+name = "Loam Bio"
+ats = "rippling"
+slug = "loam-bio"
+
+[[company]]
+name = "Nitricity"
+ats = "greenhouse"
+slug = "nitricity"
+
+[[company]]
+name = "Sound Agriculture"
+ats = "greenhouse"
+slug = "soundagriculture"
+
+[[company]]
+name = "Halter"
+ats = "ashby"
+slug = "halter"
+
+[[company]]
+name = "Agtonomy"
+ats = "lever"
+slug = "agtonomy"
+
+[[company]]
+name = "Yard Stick"
+ats = "lever"
+slug = "yardstick"
+
+[[company]]
+name = "Leaf Agriculture"
+ats = "rippling"
+slug = "leafagriculture"
+
+[[company]]
+name = "Pairwise"
+ats = "lever"
+slug = "pairwise"
